@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: "Documentation standards: document intent and usage top-down for a reader new to the project, keep few current docs, delete stale text, make docs verifiable. Use when writing, reviewing, auditing or updating any docs, README or docs folder, or when checking whether docs are up to date."
+description: "Use when writing, reviewing, auditing or updating docs, a README or a docs folder, or when asked whether docs are up to date."
 ---
 
 # Documentation

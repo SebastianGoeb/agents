@@ -1,6 +1,6 @@
 ---
 name: testing
-description: "Testing standards: coverage thresholds, committed tests over ad-hoc scripts, readable assertions, docs that are verified by tests, and screenshot tests (Git LFS baselines, deterministic rendering, pinned CI container). Use when writing, changing or reviewing tests or CI test setup, or updating screenshot baselines."
+description: "Use when writing, changing or reviewing tests, coverage, CI test setup or screenshot baselines."
 ---
 
 # Testing

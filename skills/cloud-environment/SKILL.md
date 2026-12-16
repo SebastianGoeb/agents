@@ -1,6 +1,6 @@
 ---
 name: cloud-environment
-description: "Gotchas of the cloud container (Claude Code on the web): network allowlist, Git LFS pointer files and pushing LFS objects, GitHub via gh api only, preinstalled Chromium and Playwright, waiting for CI. Use when running in a cloud or web session and a host is refused, LFS files look like pointers, gh pr fails, or you need a browser, Docker or CI results."
+description: "Use when running in a cloud or web container and a host is refused, LFS files look like pointers, gh pr fails, or you need a browser, Docker or CI results."
 ---
 
 # Cloud environment (Claude Code on the web)
