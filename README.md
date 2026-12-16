@@ -7,8 +7,8 @@ A portable set of guidelines (`AGENTS.md` plus topic files in `guidelines/`) and
 ## Install
 
 ```sh
-git clone https://github.com/SebastianGoeb/ai ~/<projects>/ai
-cd ~/<projects>/ai
+git clone https://github.com/SebastianGoeb/agents ~/<projects>/agents
+cd ~/<projects>/agents
 ./install claude kiro      # the harnesses you use
 ```
 
