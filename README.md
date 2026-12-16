@@ -1,35 +1,44 @@
-# ai
+# Agent Guidelines
 
-Shared instructions and tooling for AI coding agents, across projects, machines and cloud sessions.
+> One set of instructions for every AI coding agent. Write it once, use it in every harness, on every machine.
 
-- `AGENTS.md`: entry point (agent-agnostic). It refers to `~/.agents/guidelines/…`, a stable path that `install` creates.
-- `guidelines/`: topic files that `AGENTS.md` links to.
-- `skills/`: one directory per skill (none yet).
-- `install`: links only the entry points into the harnesses you choose (see below).
+A portable set of guidelines (`AGENTS.md` plus topic files in `guidelines/`) and an `install` script that links it into the agent harnesses you use, locally or in a cloud environment. There are no copies to keep in sync: every harness reads the same files.
 
-## Setup
+## Install
 
 ```sh
-git clone --depth 1 https://github.com/SebastianGoeb/ai ~/ai   # anywhere you keep clones
-~/ai/install claude              # e.g. a cloud environment's setup script
-~/ai/install kiro                # e.g. a work machine: nothing else gets created
-~/ai/install --all               # every harness below
-~/ai/install --force kiro        # replace whatever is in the way, no backup
+git clone https://github.com/SebastianGoeb/ai ~/<projects>/ai
+cd ~/<projects>/ai
+./install claude kiro      # the harnesses you use
 ```
 
-You must name at least one harness (or `--all`); `install` never guesses.
+Name the harnesses you want, or pass `--all`. Nothing is created for a harness you don't name.
 
-| Harness | Installed as | Source |
-|---|---|---|
-| (always) | `~/.agents/AGENTS.md`, `~/.agents/guidelines` | `AGENTS.md`, `guidelines/` |
-| `claude` | `~/.claude/CLAUDE.md`, `~/.claude/skills/*` | `AGENTS.md`, `skills/*` |
-| `kiro` | `~/.kiro/steering/AGENTS.md` | `AGENTS.md` |
-| `codex` | `~/.codex/AGENTS.md` | `AGENTS.md` |
-| `opencode` | `~/.config/opencode/AGENTS.md` | `AGENTS.md` |
-| `gemini` | `~/.gemini/GEMINI.md` | `AGENTS.md` |
+| Harness | Reads |
+|---|---|
+| `claude` | `~/.claude/CLAUDE.md`, `~/.claude/skills/*` |
+| `kiro` | `~/.kiro/steering/AGENTS.md` |
+| `codex` | `~/.codex/AGENTS.md` |
+| `opencode` | `~/.config/opencode/AGENTS.md` |
+| `gemini` | `~/.gemini/GEMINI.md` (Gemini CLI and Antigravity) |
 
-Only `claude` and `kiro` have been used; the others follow each tool's documented location and are untested. Entry points are links to the real files, so an edit made by any tool (e.g. a saved instruction appended to `CLAUDE.md` or `GEMINI.md`) lands in this repo's `AGENTS.md`, shows up in `git status`, and is shared by every harness. That is intended.
+Every install also links `AGENTS.md` and `guidelines/` into `~/.agents/`, a stable path the guidelines refer to from any harness.
 
-`install` is idempotent, creates missing directories, skips (and lists) anything already in the way, and removes links into this repo that are dead or no longer wanted from the selected harnesses' directories. `~/.agents` is shared with other tools (e.g. skills installed via npx), so only the two items above are linked into it, never the directory itself. Update with `git -C ~/ai pull`.
+`install` is safe to rerun and to run unattended, for example from a cloud environment's setup script: it never prompts, creates missing directories, and removes links into this repo that are dead or no longer wanted. If something else is already at a destination it skips it, lists it, and exits non-zero; `./install --force <harness>` replaces it without backup. `~/.agents` is shared with other tools, so only this repo's items are linked into it.
 
-To add a harness, add an `install_<name>` function to `install` and its name to `all`.
+Update with `git pull`.
+
+## How it works
+
+Each harness looks for instructions under its own file name in its own directory. `install` links that file to this repo's `AGENTS.md`, so all harnesses see identical, current content. Edits made by any tool, such as a saved instruction, land in this repo, show up in `git status`, and are shared by every harness.
+
+## Layout
+
+- `AGENTS.md`: the entry point; short principles plus links to the topic files.
+- `guidelines/`: one file per topic (workflow, testing, code style, environment, documentation).
+- `skills/`: one directory per skill; linked into harnesses that support skills.
+- `install`: the linker.
+
+## Adding a harness
+
+Add an `install_<name>` function to `install` and its name to the `all` list.
