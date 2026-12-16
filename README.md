@@ -43,18 +43,19 @@ Each harness needs `./install <harness>` run once per machine. Locally that is t
 3. In the same dialog, set the **Setup script** to:
 
    ```sh
-   if [ -d agents ]; then ./agents/install claude; fi
+   /home/user/agents/install claude
    ```
 
-   The script runs after the repositories are cloned and starts in the directory that holds them, so the fork is `./agents` (the checkout is `/home/user/agents`, but prefer the relative path: it is the one that holds across environments). The `if` keeps the script from failing, which would stop the session starting, when the fork is missing.
 4. Start a new session in that environment. Check with `ls -l ~/.claude/CLAUDE.md ~/.claude/skills`: the links should point into the checkout.
 
 Without the repository list, clone from the setup script instead. This works for any public fork and needs no integration, but the checkout is not a repository the session can push to unless you attach it:
 
 ```sh
-[ -d ~/agents ] || git clone https://github.com/<you>/agents ~/agents
-~/agents/install claude
+[ -d /home/user/agents ] || git clone https://github.com/<you>/agents /home/user/agents
+/home/user/agents/install claude
 ```
+
+Both are safe to rerun, so a session can run the script again.
 
 ## How it works
 
