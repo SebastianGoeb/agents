@@ -1,3 +1,8 @@
+---
+name: cloud-environment
+description: "Use when running in a cloud or web container and a host is refused, LFS files look like pointers, gh pr fails, or you need a browser, Docker or CI results."
+---
+
 # Cloud environment (Claude Code on the web)
 
 - **Network is an allowlist.** If a host is refused, use an allowed equivalent or ask for the host to be allowed; don't probe.

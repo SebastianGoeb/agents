@@ -1,3 +1,8 @@
+---
+name: workflow
+description: "Use at the start of any task, when opening or updating a pull request, when answering review comments, and before git revert, merge, rebase, amend or push."
+---
+
 # Workflow
 
 ## Autonomy

@@ -1,3 +1,8 @@
+---
+name: code-style
+description: "Use when writing or editing code or tests, and before committing."
+---
+
 # Code style
 
 - Follow the project's formatter, linter and conventions. Run them before committing.

@@ -1,3 +1,8 @@
+---
+name: documentation
+description: "Use when writing, reviewing, auditing or updating docs, a README or a docs folder, or when asked whether docs are up to date."
+---
+
 # Documentation
 
 - Document intent and usage: what the thing is for and how to use it. Don't record what one session happened to find, or who uses what.

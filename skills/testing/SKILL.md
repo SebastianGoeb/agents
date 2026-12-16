@@ -1,3 +1,8 @@
+---
+name: testing
+description: "Use when writing, changing or reviewing tests, coverage, CI test setup or screenshot baselines."
+---
+
 # Testing
 
 - Aim for 100% line and branch coverage, enforced by a threshold in CI.
