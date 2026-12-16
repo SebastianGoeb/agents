@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
 # Symlink this repo's agent config into ~/.claude (override with CLAUDE_HOME).
 # Idempotent: creates missing directories, re-points our own links, and removes
-# dead links that point into this repo. When something else is in the way it asks
-# (overwrite keeps a .bak) if run in a terminal, and skips otherwise.
+# dead links that point into this repo. When something else is in the way it skips
+# with a warning (exit 1); rerun with -f / --force to replace it, without backup.
 set -u
+
+force=0
+case ${1:-} in
+  "") ;;
+  -f | --force) force=1 ;;
+  *) echo "usage: $0 [-f|--force]" >&2; exit 2 ;;
+esac
 
 root=$(cd "$(dirname "$0")" && pwd -P)
 dest=${CLAUDE_HOME:-$HOME/.claude}
-status=0
+skipped=0
 
-# Something other than our own link is in the way: ask if a person is at the
-# terminal, otherwise skip. Returns 0 if the destination was cleared.
+# Something other than our own link is in the way: replace it with --force,
+# otherwise skip. Returns 0 if the destination was cleared.
 resolve_conflict() { # resolve_conflict <destination> <description>
-  local dst=$1 desc=$2 answer
-  if [ -t 0 ]; then
-    while true; do
-      read -r -p "$dst $desc. [o]verwrite (old one is kept as .bak), [s]kip, [c]ancel? " answer || answer=c
-      case $answer in
-        o | O) mv "$dst" "$dst.bak.$(date +%s)" && return 0 ;;
-        s | S) break ;;
-        c | C) echo "cancelled" >&2; exit 1 ;;
-      esac
-    done
+  local dst=$1 desc=$2
+  if [ "$force" = 1 ]; then
+    rm -rf "$dst" && return 0
   fi
   echo "skip: $dst $desc" >&2
-  status=1
+  skipped=1
   return 1
 }
 
@@ -67,4 +67,7 @@ if [ -d "$dest" ]; then
   done < <(find "$dest" -maxdepth 2 -type l)
 fi
 
-exit $status
+if [ "$skipped" = 1 ]; then
+  echo "Some files were skipped. To replace them (no backup), run: $0 --force" >&2
+  exit 1
+fi
