@@ -29,7 +29,7 @@ You must name at least one harness (or `--all`); `install` never guesses.
 | `opencode` | `~/.config/opencode/AGENTS.md` | `AGENTS.md` |
 | `gemini` | `~/.gemini/GEMINI.md` | `AGENTS.md` |
 
-Only `claude` and `kiro` have been used; the others follow each tool's documented location and are untested. Gemini CLI and Antigravity both read `~/.gemini/GEMINI.md` and may also write to it. Claude Code can likewise append to `CLAUDE.md`. Any such write goes through the link into this repo's `AGENTS.md`.
+Only `claude` and `kiro` have been used; the others follow each tool's documented location and are untested. Entry points are links to the real files, so an edit made by any tool (e.g. a saved instruction appended to `CLAUDE.md` or `GEMINI.md`) lands in this repo's `AGENTS.md`, shows up in `git status`, and is shared by every harness. That is intended.
 
 `install` is idempotent, creates missing directories, skips (and lists) anything already in the way, and removes links into this repo that are dead or no longer wanted from the selected harnesses' directories. `~/.agents` is shared with other tools (e.g. skills installed via npx), so only the two items above are linked into it, never the directory itself. Update with `git -C ~/ai pull`.
 
