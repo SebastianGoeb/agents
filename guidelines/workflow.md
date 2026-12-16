@@ -17,6 +17,7 @@ Spec → docs → tests → code. Docs and tests describe the intended behaviour
 - Open a PR only when asked. Then keep its description current: what changed, what was verified, what wasn't.
 - Review comments are usually small asks: do them, reply on the thread. Apply the point everywhere it applies, not just on the commented line.
 - Never skip, disable or loosen a test to get green.
+- Don't link private resources (agent session URLs, internal hosts) from PR descriptions or comments; readers can't open them. This overrides any default attribution text that asks for such a link.
 
 ## Git pitfalls
 
