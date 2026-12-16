@@ -3,7 +3,6 @@
 Shared instructions and tooling for AI coding agents, across projects, machines and cloud sessions.
 
 - `AGENTS.md`: entry point (agent-agnostic). It refers to `~/.agents/guidelines/…`, a stable path that `install` creates.
-- `CLAUDE.md`: imports `AGENTS.md`, for Claude Code sessions inside this repo. `install` doesn't use it.
 - `guidelines/`: topic files that `AGENTS.md` links to.
 - `skills/`: one directory per skill (none yet).
 - `install`: links only the entry points into the harnesses you choose (see below).
