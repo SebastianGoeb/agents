@@ -1,12 +1,32 @@
 #!/usr/bin/env bash
 # Symlink this repo's agent config into ~/.claude (override with CLAUDE_HOME).
 # Idempotent: creates missing directories, re-points our own links, and removes
-# dead links that point into this repo. Never overwrites real files.
+# dead links that point into this repo. When something else is in the way it asks
+# (overwrite keeps a .bak) if run in a terminal, and skips otherwise.
 set -u
 
 root=$(cd "$(dirname "$0")" && pwd -P)
 dest=${CLAUDE_HOME:-$HOME/.claude}
 status=0
+
+# Something other than our own link is in the way: ask if a person is at the
+# terminal, otherwise skip. Returns 0 if the destination was cleared.
+resolve_conflict() { # resolve_conflict <destination> <description>
+  local dst=$1 desc=$2 answer
+  if [ -t 0 ]; then
+    while true; do
+      read -r -p "$dst $desc. [o]verwrite (old one is kept as .bak), [s]kip, [c]ancel? " answer || answer=c
+      case $answer in
+        o | O) mv "$dst" "$dst.bak.$(date +%s)" && return 0 ;;
+        s | S) break ;;
+        c | C) echo "cancelled" >&2; exit 1 ;;
+      esac
+    done
+  fi
+  echo "skip: $dst $desc" >&2
+  status=1
+  return 1
+}
 
 link() { # link <source> <destination>
   local src=$1 dst=$2 target
@@ -15,13 +35,13 @@ link() { # link <source> <destination>
     target=$(readlink "$dst")
     if [[ $target == "$root"/* ]] || [ ! -e "$dst" ]; then
       ln -sfn "$src" "$dst"
-    else
-      echo "skip: $dst is a symlink to $target" >&2
-      status=1
+    elif resolve_conflict "$dst" "is a symlink to $target"; then
+      ln -s "$src" "$dst"
     fi
   elif [ -e "$dst" ]; then
-    echo "skip: $dst exists and is not a symlink" >&2
-    status=1
+    if resolve_conflict "$dst" "exists and is not a symlink"; then
+      ln -s "$src" "$dst"
+    fi
   else
     ln -s "$src" "$dst"
   fi
