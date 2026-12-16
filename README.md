@@ -24,9 +24,37 @@ Name the harnesses you want, or pass `--all`. Nothing is created for a harness y
 
 Every install also links `AGENTS.md` and `skills/` into `~/.agents/`, a stable path the guidelines refer to from any harness.
 
-`install` is safe to rerun and to run unattended, for example from a cloud environment's setup script: it never prompts, creates missing directories, and removes links into this repo that are dead or no longer wanted. If something else is already at a destination it skips it, lists it, and exits non-zero; `./install --force <harness>` replaces it without backup. `~/.agents` is shared with other tools, so only this repo's items are linked into it.
+`install` is safe to rerun and to run unattended, for example from a cloud environment's setup script (see [Claude](#claude)): it never prompts, creates missing directories, and removes links into this repo that are dead or no longer wanted. If something else is already at a destination it skips it, lists it, and exits non-zero; `./install --force <harness>` replaces it without backup. `~/.agents` is shared with other tools, so only this repo's items are linked into it.
 
 Update with `git pull`.
+
+## Harness setup
+
+Each harness needs `./install <harness>` run once per machine. Locally that is the [Install](#install) above. For a cloud environment, run it from the environment's setup script instead.
+
+### Claude
+
+**Claude Code locally:** follow [Install](#install) with `./install claude`. It links `~/.claude/CLAUDE.md` and `~/.claude/skills/*`.
+
+**Claude Code on the web:** add your fork to the environment, then run `install` from its setup script. A fork rather than this repo, so that edits you save land in a repo you can push.
+
+1. Fork this repo on GitHub.
+2. Open the cloud environment menu in a session's title bar, then **Edit**. Under **Repositories**, add your fork. (The Default environment has no repository list; use or create another environment.)
+3. In the same dialog, set the **Setup script** to:
+
+   ```sh
+   if [ -d agents ]; then ./agents/install claude; fi
+   ```
+
+   The script runs after the repositories are cloned and starts in the directory that holds them, so the fork is `./agents` (the checkout is `/home/user/agents`, but prefer the relative path: it is the one that holds across environments). The `if` keeps the script from failing, which would stop the session starting, when the fork is missing.
+4. Start a new session in that environment. Check with `ls -l ~/.claude/CLAUDE.md ~/.claude/skills`: the links should point into the checkout.
+
+Without the repository list, clone from the setup script instead. This works for any public fork and needs no integration, but the checkout is not a repository the session can push to unless you attach it:
+
+```sh
+[ -d ~/agents ] || git clone https://github.com/<you>/agents ~/agents
+~/agents/install claude
+```
 
 ## How it works
 
