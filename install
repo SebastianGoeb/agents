@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# Link this repo's agent config into the config directories of the harnesses you use.
+#
+#   ./install [-f|--force] <harness...>      harnesses: claude kiro codex opencode gemini
+#   ./install [-f|--force] --all             every harness
+#
+# The repo can live anywhere. ~/.agents is shared with other tools, so only this repo's
+# items are linked into it (always, whatever harness is chosen), which gives AGENTS.md
+# a stable path to refer to from any harness:
+#   ~/.agents/AGENTS.md, ~/.agents/guidelines
+# Each harness then gets its own entry point, a link to AGENTS.md under the name it reads:
+#   claude  ~/.claude/CLAUDE.md, ~/.claude/skills/*
+#   kiro    ~/.kiro/steering/AGENTS.md
+#   codex   ~/.codex/AGENTS.md
+#   opencode ~/.config/opencode/AGENTS.md
+#   gemini  ~/.gemini/GEMINI.md (read by Gemini CLI and Antigravity)
+# Idempotent. Missing directories are created, our own links are re-pointed, and links
+# into this repo that are no longer wanted (or dead) are removed from the selected
+# harnesses' directories. Anything else in the way is skipped with a warning (exit 1);
+# rerun with --force to replace it, without backup.
+set -u
+
+root=$(cd "$(dirname "$0")" && pwd -P)
+all="claude kiro codex opencode gemini"
+force=0
+selected=""
+
+usage() {
+  echo "usage: $0 [-f|--force] (--all | <harness>...)   harnesses: $all" >&2
+  exit 2
+}
+
+for arg in "$@"; do
+  case $arg in
+    -f | --force) force=1 ;;
+    --all) selected="$selected $all" ;;
+    -*) usage ;;
+    *)
+      case " $all " in
+        *" $arg "*) selected="$selected $arg" ;;
+        *) echo "unknown harness: $arg (known: $all)" >&2; exit 2 ;;
+      esac
+      ;;
+  esac
+done
+[ -n "$selected" ] || usage
+
+nl='
+'
+wanted=""  # links this run wants, one per line
+skipped="" # conflicts, one per line
+
+# Something other than our own link is in the way: replace it with --force,
+# otherwise skip. Returns 0 if the destination was cleared.
+resolve_conflict() { # resolve_conflict <destination> <description>
+  if [ "$force" = 1 ]; then
+    rm -rf "$1" && return 0
+  fi
+  skipped="$skipped$1 $2$nl"
+  return 1
+}
+
+link() { # link <source> <destination>
+  local src=$1 dst=$2 target
+  wanted="$wanted$dst$nl"
+  mkdir -p "$(dirname "$dst")"
+  if [ -L "$dst" ]; then
+    target=$(readlink "$dst")
+    if [[ $target == "$root"/* || $target == "$root" ]] || [ ! -e "$dst" ]; then
+      ln -sfn "$src" "$dst"
+    elif resolve_conflict "$dst" "is a symlink to $target"; then
+      ln -s "$src" "$dst"
+    fi
+  elif [ -e "$dst" ]; then
+    if resolve_conflict "$dst" "exists and is not a symlink"; then
+      ln -s "$src" "$dst"
+    fi
+  else
+    ln -s "$src" "$dst"
+  fi
+}
+
+# An older version of this script linked ~/.agents itself to the repo: undo that.
+if [ -L "$HOME/.agents" ] && [[ $(readlink "$HOME/.agents") == "$root"* ]]; then
+  rm "$HOME/.agents" && echo "removed stale link: $HOME/.agents"
+fi
+
+# Stable paths used by the instructions themselves.
+agents="$HOME/.agents"
+dirs="$agents"
+link "$root/AGENTS.md" "$agents/AGENTS.md"
+link "$root/guidelines" "$agents/guidelines"
+
+install_claude() {
+  claude=${CLAUDE_HOME:-$HOME/.claude}
+  dirs="$dirs $claude"
+  link "$root/AGENTS.md" "$claude/CLAUDE.md"
+  for skill in "$root"/skills/*/; do
+    [ -d "$skill" ] && link "${skill%/}" "$claude/skills/$(basename "$skill")"
+  done
+}
+
+install_kiro() {
+  kiro=${KIRO_HOME:-$HOME/.kiro}
+  dirs="$dirs $kiro"
+  link "$root/AGENTS.md" "$kiro/steering/AGENTS.md"
+}
+
+install_codex() {
+  codex=${CODEX_HOME:-$HOME/.codex}
+  dirs="$dirs $codex"
+  link "$root/AGENTS.md" "$codex/AGENTS.md"
+}
+
+install_opencode() {
+  opencode=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
+  dirs="$dirs $opencode"
+  link "$root/AGENTS.md" "$opencode/AGENTS.md"
+}
+
+# Gemini CLI reads ~/.gemini/GEMINI.md (AGENTS.md only after a settings change), and
+# Antigravity reads it too, so one link covers both. Note both tools may write to it.
+install_gemini() {
+  gemini=${GEMINI_HOME:-$HOME/.gemini}
+  dirs="$dirs $gemini"
+  link "$root/AGENTS.md" "$gemini/GEMINI.md"
+}
+
+for h in $selected; do "install_$h"; done
+
+# Remove links into this repo that this run doesn't want (dead, or from older versions).
+for dir in $dirs; do
+  [ -d "$dir" ] || continue
+  while IFS= read -r l; do
+    target=$(readlink "$l")
+    if [[ $target == "$root"/* ]] && ! printf '%s' "$wanted" | grep -Fxq -- "$l"; then
+      rm "$l" && echo "removed stale link: $l"
+    fi
+  done < <(find "$dir" -maxdepth 3 -type l)
+done
+
+if [ -n "$skipped" ]; then
+  echo "Skipped, something else is in the way:" >&2
+  printf '%s' "$skipped" | sed 's/^/  /' >&2
+  echo "To replace them (no backup), run: $0 --force${selected}" >&2
+  exit 1
+fi
