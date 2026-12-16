@@ -7,7 +7,7 @@
 # The repo can live anywhere. ~/.agents is shared with other tools, so only this repo's
 # items are linked into it (always, whatever harness is chosen), which gives AGENTS.md
 # a stable path to refer to from any harness:
-#   ~/.agents/AGENTS.md, ~/.agents/guidelines
+#   ~/.agents/AGENTS.md, ~/.agents/skills
 # Each harness then gets its own entry point, a link to AGENTS.md under the name it reads:
 #   claude  ~/.claude/CLAUDE.md, ~/.claude/skills/*
 #   kiro    ~/.kiro/steering/AGENTS.md
@@ -89,7 +89,7 @@ fi
 agents="$HOME/.agents"
 dirs="$agents"
 link "$root/AGENTS.md" "$agents/AGENTS.md"
-link "$root/guidelines" "$agents/guidelines"
+link "$root/skills" "$agents/skills"
 
 install_claude() {
   claude=${CLAUDE_HOME:-$HOME/.claude}

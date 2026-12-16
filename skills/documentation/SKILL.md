@@ -1,3 +1,8 @@
+---
+name: documentation
+description: "Documentation standards: document intent and usage top-down for a reader new to the project, keep few current docs, delete stale text, make docs verifiable. Use when writing, reviewing, auditing or updating any docs, README or docs folder, or when checking whether docs are up to date."
+---
+
 # Documentation
 
 - Document intent and usage: what the thing is for and how to use it. Don't record what one session happened to find, or who uses what.

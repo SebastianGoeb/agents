@@ -1,3 +1,8 @@
+---
+name: workflow
+description: "How to run a task and ship it: the autonomy level to assume, spec-docs-tests-code flow, pull request etiquette (when to open one, description, review comments, no private links), and git pitfalls around revert, merge, rebase, amend, append and push. Use when starting a task, opening or updating a PR, answering review comments, or pushing."
+---
+
 # Workflow
 
 ## Autonomy

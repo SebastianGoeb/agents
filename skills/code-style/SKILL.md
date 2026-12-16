@@ -1,3 +1,8 @@
+---
+name: code-style
+description: "Code style rules: follow the project's formatter and linter, multi-line test fixtures, comments explain why, explicit over implicit environment behaviour. Use when writing or editing code or tests, before committing."
+---
+
 # Code style
 
 - Follow the project's formatter, linter and conventions. Run them before committing.

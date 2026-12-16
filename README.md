@@ -2,7 +2,7 @@
 
 > One set of instructions for every AI coding agent. Write it once, use it in every harness, on every machine.
 
-A portable set of guidelines (`AGENTS.md` plus topic files in `guidelines/`) and an `install` script that links it into the agent harnesses you use, locally or in a cloud environment. There are no copies to keep in sync: every harness reads the same files.
+A portable set of guidelines (`AGENTS.md` plus one skill per topic in `skills/`) and an `install` script that links it into the agent harnesses you use, locally or in a cloud environment. There are no copies to keep in sync: every harness reads the same files.
 
 ## Install
 
@@ -22,7 +22,7 @@ Name the harnesses you want, or pass `--all`. Nothing is created for a harness y
 | `opencode` | `~/.config/opencode/AGENTS.md` |
 | `gemini` | `~/.gemini/GEMINI.md` (Gemini CLI and Antigravity) |
 
-Every install also links `AGENTS.md` and `guidelines/` into `~/.agents/`, a stable path the guidelines refer to from any harness.
+Every install also links `AGENTS.md` and `skills/` into `~/.agents/`, a stable path the guidelines refer to from any harness.
 
 `install` is safe to rerun and to run unattended, for example from a cloud environment's setup script: it never prompts, creates missing directories, and removes links into this repo that are dead or no longer wanted. If something else is already at a destination it skips it, lists it, and exits non-zero; `./install --force <harness>` replaces it without backup. `~/.agents` is shared with other tools, so only this repo's items are linked into it.
 
@@ -34,9 +34,8 @@ Each harness looks for instructions under its own file name in its own directory
 
 ## Layout
 
-- `AGENTS.md`: the entry point; short principles plus links to the topic files.
-- `guidelines/`: one file per topic (workflow, testing, code style, environment, documentation).
-- `skills/`: one directory per skill; linked into harnesses that support skills.
+- `AGENTS.md`: the entry point; short, always-loaded principles.
+- `skills/`: one directory per topic (workflow, testing, code-style, documentation, cloud-environment), each a `SKILL.md` whose `description` says when to use it. Harnesses with skills (Claude) load a topic only when it applies, so the always-loaded part stays small. Other harnesses read the same files via `~/.agents/skills/`.
 - `install`: the linker.
 
 ## Adding a harness
