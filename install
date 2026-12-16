@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Symlink this repo's agent config into ~/.claude (override with CLAUDE_HOME).
+# Symlink this repo's agent config into each agent harness's own config directory:
+#   Claude Code  ~/.claude  (CLAUDE_HOME)  always
+#   Codex        ~/.codex   (CODEX_HOME)   only if the directory exists
+# Add a harness by adding a block below.
 # Idempotent: creates missing directories, re-points our own links, and removes
 # dead links that point into this repo. When something else is in the way it skips
 # with a warning (exit 1); rerun with -f / --force to replace it, without backup.
@@ -13,7 +16,8 @@ case ${1:-} in
 esac
 
 root=$(cd "$(dirname "$0")" && pwd -P)
-dest=${CLAUDE_HOME:-$HOME/.claude}
+claude=${CLAUDE_HOME:-$HOME/.claude}
+codex=${CODEX_HOME:-$HOME/.codex}
 skipped=()
 
 # Something other than our own link is in the way: replace it with --force,
@@ -46,25 +50,31 @@ link() { # link <source> <destination>
   fi
 }
 
-# Instructions: CLAUDE.md imports AGENTS.md, which links into guidelines/, so all
+# Claude Code: CLAUDE.md imports AGENTS.md, which links into guidelines/, so all
 # three sit side by side and relative paths resolve from either location.
-link "$root/CLAUDE.md" "$dest/CLAUDE.md"
-link "$root/AGENTS.md" "$dest/AGENTS.md"
-link "$root/guidelines" "$dest/guidelines"
-
+link "$root/CLAUDE.md" "$claude/CLAUDE.md"
+link "$root/AGENTS.md" "$claude/AGENTS.md"
+link "$root/guidelines" "$claude/guidelines"
 # Skills: each directory under skills/ becomes ~/.claude/skills/<name>.
 for skill in "$root"/skills/*/; do
-  [ -d "$skill" ] && link "${skill%/}" "$dest/skills/$(basename "$skill")"
+  [ -d "$skill" ] && link "${skill%/}" "$claude/skills/$(basename "$skill")"
 done
 
+# Codex: reads AGENTS.md from its config directory.
+if [ -d "$codex" ]; then
+  link "$root/AGENTS.md" "$codex/AGENTS.md"
+  link "$root/guidelines" "$codex/guidelines"
+fi
+
 # Remove dead links that point into this repo (e.g. a skill that was deleted).
-if [ -d "$dest" ]; then
+for dest in "$claude" "$codex"; do
+  [ -d "$dest" ] || continue
   while IFS= read -r l; do
     if [ ! -e "$l" ] && [[ $(readlink "$l") == "$root"/* ]]; then
       rm "$l" && echo "removed dead link: $l"
     fi
   done < <(find "$dest" -maxdepth 2 -type l)
-fi
+done
 
 if [ "${#skipped[@]}" -gt 0 ]; then
   echo "Skipped, something else is in the way:" >&2

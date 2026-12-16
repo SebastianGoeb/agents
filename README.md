@@ -5,7 +5,7 @@ Shared instructions and tooling for AI coding agents, across projects, machines 
 - `AGENTS.md`: entry point (agent-agnostic). `CLAUDE.md` just imports it.
 - `guidelines/`: topic files that `AGENTS.md` links to.
 - `skills/`: one directory per skill (none yet).
-- `install`: symlinks the above into `~/.claude`. Idempotent; skips (and warns about) anything already in the way, `./install --force` replaces it without backup; removes dead links that point into this repo.
+- `install`: symlinks the above into each harness's own config directory: `~/.claude` (Claude Code, `CLAUDE_HOME`) and, if it exists, `~/.codex` (Codex, `CODEX_HOME`; assumes Codex reads `~/.codex/AGENTS.md`, unverified). Edit `install` to add another. Idempotent; skips (and warns about) anything already in the way, `./install --force` replaces it without backup; removes dead links that point into this repo.
 
 ## Setup
 
