@@ -4,9 +4,11 @@
 #   ./install [-f|--force] <harness...>      harnesses: claude kiro codex opencode gemini
 #   ./install [-f|--force] --all             every harness
 #
-# The repo lives at ~/.agents (clone it there; otherwise ~/.agents is linked to it),
-# so AGENTS.md can refer to ~/.agents/guidelines/... from any harness. Each harness
-# only gets a thin entry point:
+# The repo can live anywhere. ~/.agents is shared with other tools, so only this repo's
+# items are linked into it (always, whatever harness is chosen), which gives AGENTS.md
+# a stable path to refer to from any harness:
+#   ~/.agents/AGENTS.md, ~/.agents/guidelines
+# Each harness then only gets a thin entry point:
 #   claude  ~/.claude/CLAUDE.md (imports ~/.agents/AGENTS.md), ~/.claude/skills/*
 #   kiro    ~/.kiro/steering/AGENTS.md
 #   codex   ~/.codex/AGENTS.md
@@ -78,10 +80,16 @@ link() { # link <source> <destination>
   fi
 }
 
-# Stable path used by the instructions themselves.
-if [ "$(cd "$HOME/.agents" 2>/dev/null && pwd -P)" != "$root" ]; then
-  link "$root" "$HOME/.agents"
+# An older version of this script linked ~/.agents itself to the repo: undo that.
+if [ -L "$HOME/.agents" ] && [[ $(readlink "$HOME/.agents") == "$root"* ]]; then
+  rm "$HOME/.agents" && echo "removed stale link: $HOME/.agents"
 fi
+
+# Stable paths used by the instructions themselves.
+agents="$HOME/.agents"
+dirs="$agents"
+link "$root/AGENTS.md" "$agents/AGENTS.md"
+link "$root/guidelines" "$agents/guidelines"
 
 install_claude() {
   claude=${CLAUDE_HOME:-$HOME/.claude}
@@ -118,7 +126,6 @@ install_gemini() {
   link "$root/AGENTS.md" "$gemini/GEMINI.md"
 }
 
-dirs=""
 for h in $selected; do "install_$h"; done
 
 # Remove links into this repo that this run doesn't want (dead, or from older versions).
