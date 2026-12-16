@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Symlink this repo's agent config into ~/.claude (override with CLAUDE_HOME).
+# Idempotent: creates missing directories, re-points our own links, and removes
+# dead links that point into this repo. Never overwrites real files.
+set -u
+
+root=$(cd "$(dirname "$0")" && pwd -P)
+dest=${CLAUDE_HOME:-$HOME/.claude}
+status=0
+
+link() { # link <source> <destination>
+  local src=$1 dst=$2 target
+  mkdir -p "$(dirname "$dst")"
+  if [ -L "$dst" ]; then
+    target=$(readlink "$dst")
+    if [[ $target == "$root"/* ]] || [ ! -e "$dst" ]; then
+      ln -sfn "$src" "$dst"
+    else
+      echo "skip: $dst is a symlink to $target" >&2
+      status=1
+    fi
+  elif [ -e "$dst" ]; then
+    echo "skip: $dst exists and is not a symlink" >&2
+    status=1
+  else
+    ln -s "$src" "$dst"
+  fi
+}
+
+# Instructions: CLAUDE.md imports AGENTS.md, which links into guidelines/, so all
+# three sit side by side and relative paths resolve from either location.
+link "$root/CLAUDE.md" "$dest/CLAUDE.md"
+link "$root/AGENTS.md" "$dest/AGENTS.md"
+link "$root/guidelines" "$dest/guidelines"
+
+# Skills: each directory under skills/ becomes ~/.claude/skills/<name>.
+for skill in "$root"/skills/*/; do
+  [ -d "$skill" ] && link "${skill%/}" "$dest/skills/$(basename "$skill")"
+done
+
+# Remove dead links that point into this repo (e.g. a skill that was deleted).
+if [ -d "$dest" ]; then
+  while IFS= read -r l; do
+    if [ ! -e "$l" ] && [[ $(readlink "$l") == "$root"/* ]]; then
+      rm "$l" && echo "removed dead link: $l"
+    fi
+  done < <(find "$dest" -maxdepth 2 -type l)
+fi
+
+exit $status

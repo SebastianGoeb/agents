@@ -1,2 +1,18 @@
 # ai
-AI Tooling
+
+Shared instructions and tooling for AI coding agents, across projects, machines and cloud sessions.
+
+- `AGENTS.md`: entry point (agent-agnostic). `CLAUDE.md` just imports it.
+- `guidelines/`: topic files that `AGENTS.md` links to.
+- `skills/`: one directory per skill (none yet).
+- `install`: symlinks the above into `~/.claude`. Idempotent; never overwrites real files; removes dead links that point into this repo.
+
+## Setup
+
+Local or in a cloud environment's setup script:
+
+```sh
+git clone --depth 1 https://github.com/SebastianGoeb/ai ~/ai && ~/ai/install
+```
+
+Update with `git -C ~/ai pull`; links keep pointing at the working tree, so nothing else is needed.
