@@ -8,8 +8,8 @@
 # items are linked into it (always, whatever harness is chosen), which gives AGENTS.md
 # a stable path to refer to from any harness:
 #   ~/.agents/AGENTS.md, ~/.agents/guidelines
-# Each harness then only gets a thin entry point:
-#   claude  ~/.claude/CLAUDE.md (imports ~/.agents/AGENTS.md), ~/.claude/skills/*
+# Each harness then gets its own entry point, a link to AGENTS.md under the name it reads:
+#   claude  ~/.claude/CLAUDE.md, ~/.claude/skills/*
 #   kiro    ~/.kiro/steering/AGENTS.md
 #   codex   ~/.codex/AGENTS.md
 #   opencode ~/.config/opencode/AGENTS.md
@@ -94,7 +94,7 @@ link "$root/guidelines" "$agents/guidelines"
 install_claude() {
   claude=${CLAUDE_HOME:-$HOME/.claude}
   dirs="$dirs $claude"
-  link "$root/CLAUDE.md" "$claude/CLAUDE.md"
+  link "$root/AGENTS.md" "$claude/CLAUDE.md"
   for skill in "$root"/skills/*/; do
     [ -d "$skill" ] && link "${skill%/}" "$claude/skills/$(basename "$skill")"
   done
