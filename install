@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Link this repo's agent config into the config directories of the harnesses you use.
 #
-#   ./install [-f|--force] [harness...]      harnesses: claude kiro (default: all)
+#   ./install [-f|--force] <harness...>      harnesses: claude kiro codex opencode gemini
+#   ./install [-f|--force] --all             every harness
 #
 # The repo lives at ~/.agents (clone it there; otherwise ~/.agents is linked to it),
 # so AGENTS.md can refer to ~/.agents/guidelines/... from any harness. Each harness
 # only gets a thin entry point:
 #   claude  ~/.claude/CLAUDE.md (imports ~/.agents/AGENTS.md), ~/.claude/skills/*
 #   kiro    ~/.kiro/steering/AGENTS.md
+#   codex   ~/.codex/AGENTS.md
+#   opencode ~/.config/opencode/AGENTS.md
+#   gemini  ~/.gemini/GEMINI.md (read by Gemini CLI and Antigravity)
 # Idempotent. Missing directories are created, our own links are re-pointed, and links
 # into this repo that are no longer wanted (or dead) are removed from the selected
 # harnesses' directories. Anything else in the way is skipped with a warning (exit 1);
@@ -15,14 +19,20 @@
 set -u
 
 root=$(cd "$(dirname "$0")" && pwd -P)
-all="claude kiro"
+all="claude kiro codex opencode gemini"
 force=0
 selected=""
+
+usage() {
+  echo "usage: $0 [-f|--force] (--all | <harness>...)   harnesses: $all" >&2
+  exit 2
+}
 
 for arg in "$@"; do
   case $arg in
     -f | --force) force=1 ;;
-    -*) echo "usage: $0 [-f|--force] [harness...]  (harnesses: $all)" >&2; exit 2 ;;
+    --all) selected="$selected $all" ;;
+    -*) usage ;;
     *)
       case " $all " in
         *" $arg "*) selected="$selected $arg" ;;
@@ -31,7 +41,7 @@ for arg in "$@"; do
       ;;
   esac
 done
-[ -n "$selected" ] || selected=$all
+[ -n "$selected" ] || usage
 
 nl='
 '
@@ -86,6 +96,26 @@ install_kiro() {
   kiro=${KIRO_HOME:-$HOME/.kiro}
   dirs="$dirs $kiro"
   link "$root/AGENTS.md" "$kiro/steering/AGENTS.md"
+}
+
+install_codex() {
+  codex=${CODEX_HOME:-$HOME/.codex}
+  dirs="$dirs $codex"
+  link "$root/AGENTS.md" "$codex/AGENTS.md"
+}
+
+install_opencode() {
+  opencode=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
+  dirs="$dirs $opencode"
+  link "$root/AGENTS.md" "$opencode/AGENTS.md"
+}
+
+# Gemini CLI reads ~/.gemini/GEMINI.md (AGENTS.md only after a settings change), and
+# Antigravity reads it too, so one link covers both. Note both tools may write to it.
+install_gemini() {
+  gemini=${GEMINI_HOME:-$HOME/.gemini}
+  dirs="$dirs $gemini"
+  link "$root/AGENTS.md" "$gemini/GEMINI.md"
 }
 
 dirs=""
