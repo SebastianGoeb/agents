@@ -16,3 +16,5 @@ Apply to all my projects. A project's own AGENTS.md / CLAUDE.md adds specifics a
 - [testing](~/.agents/guidelines/testing.md): coverage, docs as tests, screenshot tests
 - [code style](~/.agents/guidelines/code-style.md)
 - [environment](~/.agents/guidelines/environment.md): cloud-container gotchas (network, LFS, GitHub)
+
+New lessons go into the matching topic file under `~/.agents/guidelines/`, not into this file. Keep this file short.
