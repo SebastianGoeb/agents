@@ -1,42 +1,60 @@
 #!/usr/bin/env bash
-# Symlink this repo's agent config into each agent harness's own config directory:
-#   Claude Code  ~/.claude  (CLAUDE_HOME)  always
-#   Codex        ~/.codex   (CODEX_HOME)   only if the directory exists
-# Add a harness by adding a block below.
-# Idempotent: creates missing directories, re-points our own links, and removes
-# dead links that point into this repo. When something else is in the way it skips
-# with a warning (exit 1); rerun with -f / --force to replace it, without backup.
+# Link this repo's agent config into the config directories of the harnesses you use.
+#
+#   ./install [-f|--force] [harness...]      harnesses: claude kiro (default: all)
+#
+# The repo lives at ~/.agents (clone it there; otherwise ~/.agents is linked to it),
+# so AGENTS.md can refer to ~/.agents/guidelines/... from any harness. Each harness
+# only gets a thin entry point:
+#   claude  ~/.claude/CLAUDE.md (imports ~/.agents/AGENTS.md), ~/.claude/skills/*
+#   kiro    ~/.kiro/steering/AGENTS.md
+# Idempotent. Missing directories are created, our own links are re-pointed, and links
+# into this repo that are no longer wanted (or dead) are removed from the selected
+# harnesses' directories. Anything else in the way is skipped with a warning (exit 1);
+# rerun with --force to replace it, without backup.
 set -u
 
-force=0
-case ${1:-} in
-  "") ;;
-  -f | --force) force=1 ;;
-  *) echo "usage: $0 [-f|--force]" >&2; exit 2 ;;
-esac
-
 root=$(cd "$(dirname "$0")" && pwd -P)
-claude=${CLAUDE_HOME:-$HOME/.claude}
-codex=${CODEX_HOME:-$HOME/.codex}
-skipped=()
+all="claude kiro"
+force=0
+selected=""
+
+for arg in "$@"; do
+  case $arg in
+    -f | --force) force=1 ;;
+    -*) echo "usage: $0 [-f|--force] [harness...]  (harnesses: $all)" >&2; exit 2 ;;
+    *)
+      case " $all " in
+        *" $arg "*) selected="$selected $arg" ;;
+        *) echo "unknown harness: $arg (known: $all)" >&2; exit 2 ;;
+      esac
+      ;;
+  esac
+done
+[ -n "$selected" ] || selected=$all
+
+nl='
+'
+wanted=""  # links this run wants, one per line
+skipped="" # conflicts, one per line
 
 # Something other than our own link is in the way: replace it with --force,
 # otherwise skip. Returns 0 if the destination was cleared.
 resolve_conflict() { # resolve_conflict <destination> <description>
-  local dst=$1 desc=$2
   if [ "$force" = 1 ]; then
-    rm -rf "$dst" && return 0
+    rm -rf "$1" && return 0
   fi
-  skipped+=("$dst $desc")
+  skipped="$skipped$1 $2$nl"
   return 1
 }
 
 link() { # link <source> <destination>
   local src=$1 dst=$2 target
+  wanted="$wanted$dst$nl"
   mkdir -p "$(dirname "$dst")"
   if [ -L "$dst" ]; then
     target=$(readlink "$dst")
-    if [[ $target == "$root"/* ]] || [ ! -e "$dst" ]; then
+    if [[ $target == "$root"/* || $target == "$root" ]] || [ ! -e "$dst" ]; then
       ln -sfn "$src" "$dst"
     elif resolve_conflict "$dst" "is a symlink to $target"; then
       ln -s "$src" "$dst"
@@ -50,35 +68,43 @@ link() { # link <source> <destination>
   fi
 }
 
-# Claude Code: CLAUDE.md imports AGENTS.md, which links into guidelines/, so all
-# three sit side by side and relative paths resolve from either location.
-link "$root/CLAUDE.md" "$claude/CLAUDE.md"
-link "$root/AGENTS.md" "$claude/AGENTS.md"
-link "$root/guidelines" "$claude/guidelines"
-# Skills: each directory under skills/ becomes ~/.claude/skills/<name>.
-for skill in "$root"/skills/*/; do
-  [ -d "$skill" ] && link "${skill%/}" "$claude/skills/$(basename "$skill")"
-done
-
-# Codex: reads AGENTS.md from its config directory.
-if [ -d "$codex" ]; then
-  link "$root/AGENTS.md" "$codex/AGENTS.md"
-  link "$root/guidelines" "$codex/guidelines"
+# Stable path used by the instructions themselves.
+if [ "$(cd "$HOME/.agents" 2>/dev/null && pwd -P)" != "$root" ]; then
+  link "$root" "$HOME/.agents"
 fi
 
-# Remove dead links that point into this repo (e.g. a skill that was deleted).
-for dest in "$claude" "$codex"; do
-  [ -d "$dest" ] || continue
+install_claude() {
+  claude=${CLAUDE_HOME:-$HOME/.claude}
+  dirs="$dirs $claude"
+  link "$root/CLAUDE.md" "$claude/CLAUDE.md"
+  for skill in "$root"/skills/*/; do
+    [ -d "$skill" ] && link "${skill%/}" "$claude/skills/$(basename "$skill")"
+  done
+}
+
+install_kiro() {
+  kiro=${KIRO_HOME:-$HOME/.kiro}
+  dirs="$dirs $kiro"
+  link "$root/AGENTS.md" "$kiro/steering/AGENTS.md"
+}
+
+dirs=""
+for h in $selected; do "install_$h"; done
+
+# Remove links into this repo that this run doesn't want (dead, or from older versions).
+for dir in $dirs; do
+  [ -d "$dir" ] || continue
   while IFS= read -r l; do
-    if [ ! -e "$l" ] && [[ $(readlink "$l") == "$root"/* ]]; then
-      rm "$l" && echo "removed dead link: $l"
+    target=$(readlink "$l")
+    if [[ $target == "$root"/* ]] && ! printf '%s' "$wanted" | grep -Fxq -- "$l"; then
+      rm "$l" && echo "removed stale link: $l"
     fi
-  done < <(find "$dest" -maxdepth 2 -type l)
+  done < <(find "$dir" -maxdepth 3 -type l)
 done
 
-if [ "${#skipped[@]}" -gt 0 ]; then
+if [ -n "$skipped" ]; then
   echo "Skipped, something else is in the way:" >&2
-  printf '  %s\n' "${skipped[@]}" >&2
-  echo "To replace them (no backup), run: $0 --force" >&2
+  printf '%s' "$skipped" | sed 's/^/  /' >&2
+  echo "To replace them (no backup), run: $0 --force${selected}" >&2
   exit 1
 fi
