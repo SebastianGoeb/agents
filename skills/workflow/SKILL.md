@@ -20,6 +20,7 @@ Spec → docs → tests → code. Docs and tests describe the intended behaviour
 ## Pull requests
 
 - Every finished feature, fix, refactor or docs change ends in a PR against the default branch, from a branch you push (the one the session names, if it names one). Open it when the work is done and verified, without being asked, unless I say not to. Don't merge it.
+- Right after opening a PR, subscribe to it (`subscribe_pr_activity`, or whatever the harness offers) and keep watching until it is merged or closed. Without asking, fix CI failures at the root cause and handle review comments as below; report anything you can't fix. A red PR is never "waiting on review".
 - Keep the PR description current: what changed, what was verified, what wasn't.
 - Review comments are usually small asks: do them, reply on the thread. Apply the point everywhere it applies, not just on the commented line.
 - Never skip, disable or loosen a test to get green.
