@@ -19,7 +19,12 @@ Put the lesson in the matching skill, not in `AGENTS.md`, and update that skill'
 
 Decide which kind it is. The test: could an agent follow every rule literally and still miss the point?
 
-- **Guideline** (documentation, testing, workflow): judgement calls. Open with the goal and a done check, each a sentence or two, and make the done check verifiable ("the handbook is true today", not "good docs"). Then a few rules. The overall definition of done lives in `workflow`; a guideline's done check covers its own topic and isn't repeated there.
+- **Guideline** (documentation, testing, workflow): judgement calls. Structure it as a tree, top to bottom:
+  1. One goal, a sentence or two: what the skill is ultimately for.
+  2. A few sub-goals that follow from the goal, each a sentence.
+  3. Under each sub-goal, its rules and details, and a one-line check you can actually run ("would a test fail if this page stopped being true?", not "is it good?").
+
+  Every rule sits under the goal it serves, so an agent facing a case the rules don't cover can reason up the tree. The `documentation` skill is the model. When you edit a guideline skill that isn't in this shape, restructure it. The overall definition of done lives in `workflow`; a guideline's checks cover its own topic and aren't repeated there.
 - **Procedure** (deploy, release): a fixed sequence where skipping a step breaks things. Numbered steps, no goal section. If the result is observable, make "check that X shows Y" the last step.
 
 The `description` says when to use the skill. Name a guideline after its topic (`documentation`) and a procedure after its task (`release`); don't add `-guidelines` or similar suffixes.
