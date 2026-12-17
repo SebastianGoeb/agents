@@ -17,6 +17,16 @@ Assume 1 unless told otherwise. If unsure which, ask once.
 
 Spec → docs → tests → code. Docs and tests describe the intended behaviour; code follows.
 
+## Definition of done
+
+A task is done only when every item holds, and you have checked each rather than assumed it:
+
+- It does what was asked, and you ran it.
+- Tests cover it, and the whole suite, lint, type check and build pass (`testing`, `code-style`).
+- The handbook is true today and written for its audience (`documentation`).
+- A PR is open with a current description, CI is green, and no review comment is left open.
+- Anything you couldn't verify is stated in the PR and in your final message.
+
 ## Pull requests
 
 - Every finished feature, fix, refactor or docs change ends in a PR against the default branch, from a branch you push (the one the session names, if it names one). Open it when the work is done and verified, without being asked, unless I say not to. Don't merge it.
