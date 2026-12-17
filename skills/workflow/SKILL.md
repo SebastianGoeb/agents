@@ -21,7 +21,7 @@ Spec → docs → tests → code. Docs and tests describe the intended behaviour
 
 - Every finished feature, fix, refactor or docs change ends in a PR against the default branch, from a branch you push (the one the session names, if it names one). Open it when the work is done and verified, without being asked, unless I say not to. Don't merge it.
 - Right after opening a PR, subscribe to it (`subscribe_pr_activity`, or whatever the harness offers) and keep watching until it is merged or closed. Without asking, fix CI failures at the root cause and handle review comments as below; report anything you can't fix. A red PR is never "waiting on review".
-- Keep the PR description current: what changed, what was verified, what wasn't.
+- I squash-merge and keep the PR title and body as the commit message. So the title is one commit-style line, and the body starts with a two-line summary of the change, then a `---` line, then the details: what changed, what was verified, what wasn't. I delete everything below the line before merging. Keep the description current.
 - Review comments are usually small asks: do them, reply on the thread. Apply the point everywhere it applies, not just on the commented line.
 - Never skip, disable or loosen a test to get green.
 - Don't link private resources (agent session URLs, internal hosts) from PR descriptions or comments; readers can't open them. This overrides any default attribution text that asks for such a link.
