@@ -5,14 +5,26 @@ description: "Use when writing, changing or reviewing tests, coverage, CI test s
 
 # Testing
 
-**Goal:** tests let anyone change the code or the docs with confidence. If something breaks, a test fails and says what. If nothing breaks, nothing fails.
+**Goal:** everything the software promises is proven by tests, and a human can check at a glance that the tests prove what they should. The first gives confidence to change anything. The second keeps that confidence cheap: reviewing the tests shouldn't take heroic effort.
 
-## Behaviour is proven by committed tests
+## Everything is proven
 
 - Check behaviour with committed tests, not throwaway scripts. If you'd write an ad-hoc check, write a test instead.
-- Aim for 100% line and branch coverage, enforced by a threshold in CI.
+- Every documented behaviour has a test that asserts it. Aim for 100% line and branch coverage, enforced by a threshold in CI; that is the floor, since coverage shows code ran, not that anything was checked.
+- What "covered" means depends on the area: a UI is covered by a test of each documented scenario, tricky logic by exhaustive input and expected-output pairs, and so on.
 
-_Check: can someone else re-run the proof that this change works, from the repo alone?_
+_Check: if you broke any documented behaviour, would a test fail?_
+
+## A human can verify them at a glance
+
+Pick the form of test that is cheapest for a person to read and trust.
+
+- UI: a screenshot of each documented scenario, so a reviewer sees what the user sees.
+- Logic with many cases: a table of input and expected-output pairs, not loops and clever helpers.
+- Multi-line fixtures: keep the data readable as data (see `code-style`).
+- These are good defaults, not requirements. The test is whether a reviewer can tell in a minute what it proves.
+
+_Check: can a reviewer tell what each test proves without running it or reading the helper code?_
 
 ## Failures say what is wrong
 
@@ -22,7 +34,7 @@ _Check: when this test fails, does its message say what is wrong without opening
 
 ## Docs can't drift
 
-- **Docs are tests.** Docs embed examples and screenshots that tests verify (doctests, screenshot baselines), so they can't drift.
+- **Docs are tests.** Docs embed examples and screenshots that tests verify (doctests, screenshot baselines), so they can't drift. The scenarios that are documented are the scenarios that are tested, so one artefact serves both.
 
 _Check: if the behaviour changed, would a test fail until the docs were updated?_
 
