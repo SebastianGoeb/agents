@@ -11,20 +11,28 @@ Every project has a **handbook**: the docs of a polished library or app, written
 
 Documentation is part of done. A feature, flow, function or option without a place in the handbook is unfinished, and a change that makes the handbook wrong isn't done until the handbook is fixed. Humans skip this; agents don't.
 
+## Audience
+
+Decide who the handbook is for before writing, say so at the top, and write in that reader's terms.
+
+- **App:** its end users. Describe what they see and do, using the names the interface shows: what each control does and how to get things done. No URLs or routes, "screens", components, state, data formats or algorithms. Say how something behaves for the user ("the 300 most common words"), not how it is computed.
+- **Library or API:** developers. Signatures, types, runnable code, errors.
+- **Anything for a different audience** (building, testing, deploying, data files, internals) goes in its own clearly marked section or folder, linked from the end of the index. It never appears in the main audience's pages.
+
 ## Structure
 
 One handbook per project, written top-down for a reader who has never seen it, in this order:
 
 1. **Getting started:** what it is for, who it is for, how to run or install it. The root `README.md` stays short and links to the handbook.
 2. **Guide:** how to get things done, as flows and recipes ("how do I…").
-3. **Reference:** every screen, control, function, command or option, exhaustively, one place each.
-4. **Maintaining** (only if the project takes contributions): how to build, test and update the handbook itself.
+3. **Reference:** every control, function, command or option, exhaustively, one place each.
+4. **Maintaining** (only if the project takes contributions): how to build, test and update the project and the handbook itself. This is for the second audience and lives in its own folder (below).
 
-That is the user guide: it is the body of the handbook, not a separate document. Don't create separate guides by default. Split off a second entry point only for a genuinely different audience (end users vs. people integrating or contributing), and then keep both in the same docs folder with one index.
+That is the user guide: it is the body of the handbook, not a separate document. Don't create separate guides by default. Material for a second audience (for an app: the people who build and maintain it) is the only exception; it gets its own folder under the same docs folder, e.g. `docs/development/`, with one index for both.
 
 Shape by kind of project:
 
-- **App:** a page per screen. For each: what it is for, what every control and menu does, every state (empty, filtered, error, open), then the flows across screens.
+- **App:** a page per area of the interface, named as the interface names it. For each: what it is for, what every control and menu does, every state (empty, filtered, error, open), then the tasks that span areas.
 - **Library:** install and quickstart, then each public function or type (what it is for, signature, a runnable example), then recipes that combine several into something bigger.
 - **CLI or service:** each command, flag or endpoint with an example and its output, then recipes.
 
