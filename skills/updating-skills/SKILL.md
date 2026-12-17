@@ -13,7 +13,7 @@ The guidelines live in the `SebastianGoeb/agents` repo, and every session reads 
 - The user states a preference that should hold beyond this task.
 - You changed a skill for any reason (even a small edit): it still goes to a PR.
 
-Put the lesson in the matching skill, not in `AGENTS.md`, and update that skill's `description` if its scope changed. A new topic gets its own `skills/<topic>/SKILL.md`. Keep `AGENTS.md` short. Write rules, not stories: no record of the session that taught it.
+Put the lesson in the matching skill, not in `AGENTS.md`, and update that skill's `description` if its scope changed. A new topic gets its own `skills/<topic>/SKILL.md`. Keep `AGENTS.md` short. Write rules, not stories: skill text says how to work now, with no record of the session that taught it and no comparison with the previous wording. What changed and why goes in the PR description (see the `documentation` skill).
 
 ## How
 

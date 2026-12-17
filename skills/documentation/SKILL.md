@@ -33,6 +33,7 @@ Don't create empty sections for the sake of the list. A small project may need a
 ## Content rules
 
 - Describe behaviour and intent. Don't record what a session happened to find, who asked, or how a bug was fixed. Fix bugs; don't document them.
+- Persistent text (docs, skills, READMEs, code comments) says how things are done now, and nothing about what came before. No "now better than…", "replaces the old…" or "unlike before", and no case for why the current way beats the previous one. That belongs in the change request: the PR description, commit message and review replies. Give a reason in the text itself only for a pitfall that stays non-obvious.
 - A finding belongs in the handbook only if it changes what a reader should do, and then as a plain statement of how things work ("the setting isn't remembered after a reload"), in the section where the reader needs it.
 - When behaviour changes, update or delete the old text in the same change. Never append a "new" section next to an outdated one. One concept lives in one place; link to it elsewhere.
 - Lead with what and why, then how. Examples before explanation. Short, no walls of text.
