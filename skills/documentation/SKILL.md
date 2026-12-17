@@ -15,7 +15,7 @@ Documentation is part of done. A feature, flow, function or option without a pla
 
 One handbook per project, written top-down for a reader who has never seen it, in this order:
 
-1. **Start here:** what it is for, who it is for, how to run or install it. The root `README.md` stays short and links to the handbook.
+1. **Getting started:** what it is for, who it is for, how to run or install it. The root `README.md` stays short and links to the handbook.
 2. **Guide:** how to get things done, as flows and recipes ("how do I…").
 3. **Reference:** every screen, control, function, command or option, exhaustively, one place each.
 4. **Maintaining** (only if the project takes contributions): how to build, test and update the handbook itself.
@@ -32,7 +32,7 @@ Don't create empty sections for the sake of the list. A small project may need a
 
 ## Content rules
 
-- Describe behaviour and intent. Don't record what a session happened to find, who asked, or how a bug was fixed. Fix bugs; don't document them.
+- Describe behaviour and intent. Don't record what a session happened to find, who asked, or how a bug was fixed. Docs show the true state: a feature that is unfinished, experimental or has a known limitation or bug is documented as such, briefly, in its section. Working features are preferred, but don't fix everything just to make the docs read clean.
 - Persistent text (docs, skills, READMEs, code comments) says how things are done now, and nothing about what came before. No "now better than…", "replaces the old…" or "unlike before", and no case for why the current way beats the previous one. That belongs in the change request: the PR description, commit message and review replies. Give a reason in the text itself only for a pitfall that stays non-obvious.
 - A finding belongs in the handbook only if it changes what a reader should do, and then as a plain statement of how things work ("the setting isn't remembered after a reload"), in the section where the reader needs it.
 - When behaviour changes, update or delete the old text in the same change. Never append a "new" section next to an outdated one. One concept lives in one place; link to it elsewhere.
