@@ -5,51 +5,33 @@ description: "Use when adding, changing or removing any behaviour (the docs chan
 
 # Documentation
 
-## Goal
+**Goal:** every project has a handbook, the docs of a polished app or library, written for the people who use it.
 
-Every project has a **handbook**: the docs of a polished library or app, written for the people who use it. It always describes how the thing works **now**, completely and in the present tense. It is never a diary, a changelog or a record of what went wrong.
+**Done:** a reader can do everything the product supports using only the handbook, in their own terms, and everything in it is true today. This applies to every change: a feature, flow, function or option without a place in the handbook is unfinished, and a change that makes the handbook wrong isn't done until the handbook is fixed.
 
-Documentation is part of done. A feature, flow, function or option without a place in the handbook is unfinished, and a change that makes the handbook wrong isn't done until the handbook is fixed. Humans skip this; agents don't.
+## Audience and shape
 
-## Audience
+Decide who the handbook is for before writing, say so at the top, and write in their terms.
 
-Decide who the handbook is for before writing, say so at the top, and write in that reader's terms.
-
-- **App:** its end users. Describe what they see and do, using the names the interface shows: what each control does and how to get things done. No URLs or routes, "screens", components, state, data formats or algorithms. Say how something behaves for the user ("the 300 most common words"), not how it is computed.
-- **Library or API:** developers. Signatures, types, runnable code, errors.
-- **Anything for a different audience** (building, testing, deploying, data files, internals) goes in its own clearly marked section or folder, linked from the end of the index. It never appears in the main audience's pages.
-
-## Structure
-
-One handbook per project, written top-down for a reader who has never seen it, in this order:
-
-1. **Getting started:** what it is for, who it is for, how to run or install it. The root `README.md` stays short and links to the handbook.
-2. **Guide:** how to get things done, as flows and recipes ("how do I…").
-3. **Reference:** every control, function, command or option, exhaustively, one place each.
-4. **Maintaining** (only if the project takes contributions): how to build, test and update the project and the handbook itself. This is for the second audience and lives in its own folder (below).
-
-That is the user guide: it is the body of the handbook, not a separate document. Don't create separate guides by default. Material for a second audience (for an app: the people who build and maintain it) is the only exception; it gets its own folder under the same docs folder, e.g. `docs/development/`, with one index for both.
-
-Shape by kind of project:
-
-- **App:** a page per area of the interface, named as the interface names it. For each: what it is for, what every control and menu does, every state (empty, filtered, error, open), then the tasks that span areas.
-- **Library:** install and quickstart, then each public function or type (what it is for, signature, a runnable example), then recipes that combine several into something bigger.
+- **App:** its end users. One page per area of the interface, named as the interface names it: what it is for, what every control does, every state (empty, filtered, error), then tasks that span areas. Describe what the user sees and does; no URLs, routes, "screens", components, data formats or algorithms.
+- **Library or API:** developers. Install and quickstart, then each public function or type (purpose, signature, runnable example), then recipes that combine several.
 - **CLI or service:** each command, flag or endpoint with an example and its output, then recipes.
 
-Don't create empty sections for the sake of the list. A small project may need a README and two pages.
+Order, top-down for a reader who has never seen the project: getting started (what it is for, how to run or install it; the root `README.md` stays short and links here), then the guide (tasks and recipes), then the reference (everything, exhaustively, one place each). Skip sections a small project doesn't need.
 
-## Content rules
+Material for another audience (for an app: building, testing, deploying, data files, internals) goes in its own folder such as `docs/development/`, linked from the end of the index and never mixed into the main pages.
 
-- Describe behaviour and intent. Don't record what a session happened to find, who asked, or how a bug was fixed. Docs show the true state: a feature that is unfinished, experimental or has a known limitation or bug is documented as such, briefly, in its section. Working features are preferred, but don't fix everything just to make the docs read clean.
-- Persistent text (docs, skills, READMEs, code comments) says how things are done now, and nothing about what came before. No "now better than…", "replaces the old…" or "unlike before", and no case for why the current way beats the previous one. That belongs in the change request: the PR description, commit message and review replies. Give a reason in the text itself only for a pitfall that stays non-obvious.
-- A finding belongs in the handbook only if it changes what a reader should do, and then as a plain statement of how things work ("the setting isn't remembered after a reload"), in the section where the reader needs it.
-- When behaviour changes, update or delete the old text in the same change. Never append a "new" section next to an outdated one. One concept lives in one place; link to it elsewhere.
-- Lead with what and why, then how. Examples before explanation. Short, no walls of text.
-- When you touch an area and find it undocumented or wrong, fix the handbook, even if you didn't cause the gap.
+## Rules
+
+- **Current state only.** Docs, skills, READMEs and code comments say how things work now: no session findings, history, "replaces the old…" or why this beats what came before. That belongs in the change request (PR description, commit message, review replies). Keep a reason in the text only for a pitfall that stays non-obvious. Record a finding only if it changes what a reader should do, as a plain statement of how things work.
+- **True state.** A feature that is unfinished or has a known limitation is documented as such, briefly, in its section. Working features are preferred, but don't fix everything just to make the docs read clean.
+- **Update in place.** When behaviour changes, edit or delete the old text in the same change. One concept lives in one place; link to it elsewhere.
+- **Fix gaps you find** in areas you touch, even if you didn't cause them.
+- **Short.** What and why first, then how. Examples before explanation.
 
 ## Keep it true
 
-- Make docs verifiable: runnable examples (doctests, snippet tests) and screenshots produced by tests, not taken by hand. See the `testing` skill: docs are tests.
-- Check the handbook mechanically too: a test that fails on dead links, screenshots missing for a device, or baselines no page shows.
-- Take reference material from the source where the platform can (doc comments, generated type docs) rather than retyping it. Hand-write the guide.
-- Plain Markdown in `docs/`, so it reads on GitHub with no tooling. Add a docs site only when that is not enough.
+- Examples and screenshots come from tests (doctests, snippet tests, screenshot baselines), not from hand. See the `testing` skill.
+- A test fails on dead links, screenshots missing for a device, or baselines no page shows.
+- Take reference material from the source where the platform can (doc comments, generated type docs); hand-write the guide.
+- Plain Markdown in `docs/`, so it reads on GitHub. Add a docs site only when that isn't enough.
