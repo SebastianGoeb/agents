@@ -13,13 +13,13 @@ description: "Use when adding, changing or removing any behaviour (the docs chan
 
 Decide who the handbook is for before writing, say so at the top, and write in their terms.
 
-- **App:** its end users. One page per area of the interface, named as the interface names it: what it is for, what every control does, every state (empty, filtered, error), then tasks that span areas. Describe what the user sees and does; no URLs, routes, "screens", components, data formats or algorithms.
+- **App:** its end users. One page per area of the interface, named as the interface names it: what it is for, what every control does, every state (empty, filtered, error), then tasks that span areas. Describe what the user sees and does; no URLs, routes, "screens", components, data formats or algorithms. Mention colour, styling and layout only when it carries meaning the user needs (a dark tile means a known word), not to narrate the picture.
 - **Library or API:** developers. Install and quickstart, then each public function or type (purpose, signature, runnable example), then recipes that combine several.
 - **CLI or service:** each command, flag or endpoint with an example and its output, then recipes.
 
 Order, top-down for a reader who has never seen the project: getting started (what it is for, how to run or install it; the root `README.md` stays short and links here), then the guide (tasks and recipes), then the reference (everything, exhaustively, one place each). Skip sections a small project doesn't need.
 
-Material for another audience (for an app: building, testing, deploying, data files, internals) goes in its own folder such as `docs/development/`, linked from the end of the index and never mixed into the main pages.
+Material for another audience (for an app: building, testing, deploying, data files, internals) goes in its own folder such as `docs/development/`, linked from the root `README.md` and never mixed into, or linked from, the main audience's pages.
 
 ## Rules
 
