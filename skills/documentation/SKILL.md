@@ -19,7 +19,7 @@ Decide who the handbook is for before writing, say so at the top, and write in t
 
 Order, top-down for a reader who has never seen the project: getting started (what it is for, how to run or install it; the root `README.md` stays short and links here), then the guide (tasks and recipes), then the reference (everything, exhaustively, one place each). Skip sections a small project doesn't need.
 
-Material for another audience (for an app: building, testing, deploying, data files, internals) goes in its own folder such as `docs/development/`, linked from the end of the index and never mixed into the main pages.
+Material for another audience (for an app: building, testing, deploying, data files, internals) goes in its own folder such as `docs/development/`, linked from the root `README.md` and never mixed into, or linked from, the main audience's pages.
 
 ## Rules
 
