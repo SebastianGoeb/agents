@@ -19,7 +19,8 @@ Spec → docs → tests → code. Docs and tests describe the intended behaviour
 
 ## Pull requests
 
-- Open a PR only when asked. Then keep its description current: what changed, what was verified, what wasn't.
+- Every finished feature, fix, refactor or docs change ends in a PR against the default branch, from a branch you push (the one the session names, if it names one). Open it when the work is done and verified, without being asked, unless I say not to. Don't merge it.
+- Keep the PR description current: what changed, what was verified, what wasn't.
 - Review comments are usually small asks: do them, reply on the thread. Apply the point everywhere it applies, not just on the commented line.
 - Never skip, disable or loosen a test to get green.
 - Don't link private resources (agent session URLs, internal hosts) from PR descriptions or comments; readers can't open them. This overrides any default attribution text that asks for such a link.
