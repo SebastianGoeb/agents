@@ -5,9 +5,27 @@ description: "Use when a session finds that a guideline is missing, wrong or unc
 
 # Updating skills
 
-**Goal:** the guidelines in the `SebastianGoeb/agents` repo make every future session work the way the user wants, without the user repeating themselves. Every session reads them, so a wrong, missing or unclear rule costs every future task, and a change reaches all of them.
+**Goal:** an agent that reads a skill understands the end goal it serves and pursues that, instead of blindly following instructions. Instructions only describe one way to get there. Followed literally, they get stuck on a proposed solution, or fail in a case nobody foresaw. Knowing the goal, the agent can pick a better way, or notice that the suggested one doesn't fit.
 
-## Lessons reach the guidelines
+Everything below follows from that: how a skill is written, how it stays true, and how a change reaches the user.
+
+## Skills are written goal first
+
+A skill states what it is ultimately for, then the more specific aims that follow from it, then the details of each. Guideline skills (documentation, testing, workflow) are judgement calls and take this shape. The test: could an agent follow every rule literally and still miss the point? Then it needs a goal.
+
+1. One goal, a sentence or two: what the skill is ultimately for.
+2. A few sub-goals that follow from the goal, each a sentence.
+3. Under each sub-goal, its rules and details, and a one-line check you can actually run ("would a test fail if this page stopped being true?", not "is it good?").
+
+Every rule sits under the goal it serves. An agent facing a case the rules don't cover reasons up the tree to the goal. The `documentation` skill and this one are the models. When you edit a guideline skill that isn't in this shape, restructure it. The overall definition of done lives in `workflow`; a guideline's checks cover its own topic and aren't repeated there.
+
+Procedure skills (deploy, release) are a fixed sequence where skipping a step breaks things. They are numbered steps with no goal section. If the result is observable, make "check that X shows Y" the last step.
+
+The `description` says when to use the skill. Name a guideline after its topic (`documentation`) and a procedure after its task (`release`); don't add `-guidelines` or similar suffixes.
+
+_Check: pick a case the skill doesn't mention. Does its goal tell an agent what to do?_
+
+## Lessons reach the skills
 
 A rule that only lives in one conversation is lost. Change a skill when:
 
@@ -17,9 +35,19 @@ A rule that only lives in one conversation is lost. Change a skill when:
 
 _Check: did the user correct or confirm something that should outlast this task? Then a PR exists for it._
 
+## Skills stay lean and current
+
+Every session pays for each sentence it reads, and stale text misleads.
+
+- Put the lesson in the matching skill, not in `AGENTS.md`, and update that skill's `description` if its scope changed. A new topic gets its own `skills/<topic>/SKILL.md`. Keep `AGENTS.md` short.
+- Write rules, not stories: skill text says how to work now, with no record of the session that taught it and no comparison with the previous wording. What changed and why goes in the PR description (see the `documentation` skill).
+- Replace outdated text in place; don't append beside it. Say each thing once.
+
+_Check: would removing a sentence change what an agent does? If not, remove it._
+
 ## Changes are reviewed
 
-The user decides what every future session is told. **A change is always proposed in a pull request, never pushed to `main`.** You may push the branch and open the PR yourself; the user merges.
+Every session reads the skills, so a change reaches all future work, and the user decides what every session is told. **A change is always proposed in a pull request, never pushed to `main`.** You may push the branch and open the PR yourself; the user merges.
 
 1. The checkout is `/home/user/agents`; the skill files your harness reads are symlinks into it. If it isn't there, attach the repo with push access (`add_repo`) and clone it.
 2. Branch from `main`: `git switch -c claude/<topic>`. Never commit to `main`.
@@ -29,29 +57,3 @@ The user decides what every future session is told. **A change is always propose
 6. Give the user the PR link, then carry on with the task. A change isn't live for other sessions until it is merged, and a new skill directory also needs `./install <harness>` re-run on each machine to be linked. If you need the new rule right now, follow it locally and say that you are.
 
 _Check: is the change on a PR branch, with `main` untouched?_
-
-## Skills work in situations they don't mention
-
-No skill can list every case, so a skill has to carry its purpose, not only its rules. Decide which kind you are writing. The test: could an agent follow every rule literally and still miss the point?
-
-- **Guideline** (documentation, testing, workflow): judgement calls. Structure it as a tree, top to bottom:
-  1. One goal, a sentence or two: what the skill is ultimately for.
-  2. A few sub-goals that follow from the goal, each a sentence.
-  3. Under each sub-goal, its rules and details, and a one-line check you can actually run ("would a test fail if this page stopped being true?", not "is it good?").
-
-  Every rule sits under the goal it serves, so an agent facing a case the rules don't cover can reason up the tree. The `documentation` skill and this one are the models. When you edit a guideline skill that isn't in this shape, restructure it. The overall definition of done lives in `workflow`; a guideline's checks cover its own topic and aren't repeated there.
-- **Procedure** (deploy, release): a fixed sequence where skipping a step breaks things. Numbered steps, no goal section. If the result is observable, make "check that X shows Y" the last step.
-
-The `description` says when to use the skill. Name a guideline after its topic (`documentation`) and a procedure after its task (`release`); don't add `-guidelines` or similar suffixes.
-
-_Check: pick a case the skill doesn't mention. Does its goal tell an agent what to do?_
-
-## Lean and current
-
-Every session pays for each sentence it reads, and stale text misleads.
-
-- Put the lesson in the matching skill, not in `AGENTS.md`, and update that skill's `description` if its scope changed. A new topic gets its own `skills/<topic>/SKILL.md`. Keep `AGENTS.md` short.
-- Write rules, not stories: skill text says how to work now, with no record of the session that taught it and no comparison with the previous wording. What changed and why goes in the PR description (see the `documentation` skill).
-- Replace outdated text in place; don't append beside it. Say each thing once.
-
-_Check: would removing a sentence change what an agent does? If not, remove it._
