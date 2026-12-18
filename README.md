@@ -1,5 +1,7 @@
 # Agent Guidelines
 
+[![CI](https://github.com/SebastianGoeb/agents/actions/workflows/ci.yml/badge.svg)](https://github.com/SebastianGoeb/agents/actions/workflows/ci.yml)
+
 > One set of instructions for every AI coding agent. Write it once, use it in every harness, on every machine.
 
 A portable set of guidelines (`AGENTS.md` plus one skill per topic in `skills/`) and an `install` script that links it into the agent harnesses you use, locally or in a cloud environment. There are no copies to keep in sync: every harness reads the same files.
@@ -64,7 +66,8 @@ Each harness looks for instructions under its own file name in its own directory
 ## Layout
 
 - `AGENTS.md`: the entry point; short, always-loaded principles.
-- `skills/`: one directory per topic (workflow, testing, code-style, documentation, updating-skills, cloud-environment), each a `SKILL.md` whose `description` says when to use it. Harnesses with skills (Claude) load a topic only when it applies, so the always-loaded part stays small. Other harnesses read the same files via `~/.agents/skills/`.
+- `skills/`: one directory per topic (workflow, testing, code-style, documentation, updating-skills, cloud-environment, repo-audit), each a `SKILL.md` whose `description` says when to use it. Harnesses with skills (Claude) load a topic only when it applies, so the always-loaded part stays small. Other harnesses read the same files via `~/.agents/skills/`.
+- `audit/`: a weekly audit that checks all your repos' settings and CI against one baseline and opens an issue per repo that falls short. See [its handbook](audit/README.md); the `repo-audit` skill is how an agent closes those issues.
 - `install`: the linker.
 
 ## Adding a harness
