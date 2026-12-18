@@ -10,10 +10,10 @@ description: "Use when writing, changing or reviewing tests, coverage, CI test s
 ## Everything is proven
 
 - Check behaviour with committed tests, not throwaway scripts. If you'd write an ad-hoc check, write a test instead.
-- Every documented behaviour has a test that asserts it. Aim for 100% line and branch coverage, enforced by a threshold in CI; that is the floor, since coverage shows code ran, not that anything was checked.
+- Every documented behaviour has a test that asserts it, and so does every outcome of non-trivial logic. The aim is full behavioural coverage: each behaviour checked on purpose, not merely run on the way through a test of something else. Line and branch coverage are only a rough proxy, since one line can hold several outcomes (ternaries, short-circuits, clamped arithmetic) and a hit doesn't mean anything was asserted.
 - What "covered" means depends on the area: a UI is covered by a test of each documented scenario, tricky logic by exhaustive input and expected-output pairs, and so on.
 
-_Check: if you broke any documented behaviour, would a test fail?_
+_Check: if you broke any documented behaviour, or flipped any outcome of tricky logic, would a test fail?_
 
 ## A human can verify them at a glance
 
