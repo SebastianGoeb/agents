@@ -1,0 +1,9 @@
+{
+  "name": "agents",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit": "node audit/src/main.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-include='audit/src/**' --test-coverage-exclude=audit/src/main.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 'audit/test/*.test.mjs'"
+  }
+}

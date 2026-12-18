@@ -1,0 +1,9 @@
+{
+  "owner": "SebastianGoeb",
+  "ignore": {},
+  "exceptions": {
+    "agents": {
+      "format-check": "Markdown and one dependency-free script: there is no formatter to check yet."
+    }
+  }
+}
