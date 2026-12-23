@@ -64,7 +64,7 @@ Each harness looks for instructions under its own file name in its own directory
 ## Layout
 
 - `AGENTS.md`: the entry point; short, always-loaded principles.
-- `skills/`: one directory per topic (workflow, testing, code-style, documentation, updating-skills, cloud-environment), each a `SKILL.md` whose `description` says when to use it. Harnesses with skills (Claude) load a topic only when it applies, so the always-loaded part stays small. Other harnesses read the same files via `~/.agents/skills/`.
+- `skills/`: one directory per topic (workflow, testing, code-style, performance, documentation, updating-skills, cloud-environment), each a `SKILL.md` whose `description` says when to use it. Harnesses with skills (Claude) load a topic only when it applies, so the always-loaded part stays small. Other harnesses read the same files via `~/.agents/skills/`.
 - `install`: the linker.
 
 ## Adding a harness
