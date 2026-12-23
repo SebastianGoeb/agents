@@ -1,30 +1,43 @@
 ---
 name: performance
-description: Use when designing or writing code that handles lists, shared state, rendering, storage, queries or network calls, and when something is slow or is being optimised.
+description: Use when designing or writing anything that runs often or handles more than a little data (data models, algorithms, queries, pipelines, services, UI), and when something is slow or is being optimised.
 ---
 
 # Performance
 
-**Goal:** the software feels instant because it does as little as possible, without making the code harder to understand. Speed comes from the design, not from tuning everything afterwards.
+**Goal:** performance is considered while designing, not bolted on afterwards, and the code gets only as much optimisation as its workload justifies. Usually that means a simple design that does little work.
 
-## Work is proportional to the change
+## Effort matches the workload
 
-- Changing one thing should cost one thing. Before writing an update, ask what runs when a single item changes at the largest real data size: subscriptions, re-renders, recounts, copies, saves, queries.
-- Do only what is needed now: don't render what isn't visible, load what isn't used, or compute what nobody reads.
-- Between two designs of similar complexity, take the one that does less.
+- Before designing, estimate how often the code runs, over how much data, and what limits it (CPU, memory, disk, network, locks). That decides how much care it deserves.
+- Decide early what is expensive to change later: data model, storage layout, keys and partitioning, interfaces that force one call per item.
+- Code that is rarely run or handles little data stays plain. Between equally simple designs, take the faster one.
 
-_Check: at the largest real data size, does changing one item touch only what depends on that item?_
+_Check: can you name the hot path and its scale, or say that there isn't one?_
 
-## Do less before doing it faster
+## Do less first
 
-- In order: remove the work, then do it less often or later, then make it cheaper. Caches, workers, threads and new dependencies come last, when there is nothing left to remove.
+Avoid the work before speeding it up. Compare what the code touches with what the result needs; a large gap is the opportunity.
 
-_Check: can you say why the remaining work is necessary?_
+| Instead of | Do |
+|---|---|
+| Scanning 30,000 rows to return 8 | An index that matches the query's filters |
+| One round trip, message or commit per item | Batches |
+| Reprocessing everything when one item changes | Updating only what depends on it |
+| Scoring a whole candidate again after a small move | Scoring the difference |
 
-## Optimise only what is felt
+_Check: is the work done close to the work the result needs?_
 
-- Good enough is a valid result. Extra complexity needs a measured gain the user would notice; otherwise leave the code simple and mention the option.
-- Measure before optimising, and fix the largest part first. The slow part is often not the suspected one.
-- Measure what the user experiences: real input to visible result, realistic data, a slow device. A synthetic call to one function misses the platform's own work.
+## Then make the remaining work cheap
 
-_Check: do you have a before and after number for what the user feels, and is the added complexity worth it?_
+When a hot path is down to necessary work, fit it to the machine: compact data laid out in the order it is read (integer ids instead of names and hashes, flat arrays instead of pointers, struct of arrays when a loop reads few fields), and no allocation in the inner loop. Parallelism comes after that, because it multiplies whatever waste is left.
+
+_Check: does the hot loop do anything besides the computation itself?_
+
+## Complexity is paid for with evidence
+
+- Measure before and after, on realistic data, the thing that matters: response time, throughput, cost, or solution quality per second. Use the platform's own tools (query plan, profiler, consumer lag). Fix the largest part first; it is often not the suspected one.
+- Keep an optimisation that complicates the code only if the gain matters to a user or a bill. Hide it behind a simple interface, and comment why it is there.
+- Stop at good enough, and mention what could still be gained instead of building it.
+
+_Check: does every complicated optimisation have a number that justifies it?_
