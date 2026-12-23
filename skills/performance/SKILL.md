@@ -1,6 +1,6 @@
 ---
 name: performance
-description: Use when designing or writing anything that runs often or handles more than a little data (data models, algorithms, queries, pipelines, services, UI), and when something is slow or is being optimised.
+description: Use when designing or writing anything that runs often or handles more than a little data, and when something is slow or is being optimised.
 ---
 
 # Performance
@@ -9,35 +9,28 @@ description: Use when designing or writing anything that runs often or handles m
 
 ## Effort matches the workload
 
-- Before designing, estimate how often the code runs, over how much data, and what limits it (CPU, memory, disk, network, locks). That decides how much care it deserves.
-- Decide early what is expensive to change later: data model, storage layout, keys and partitioning, interfaces that force one call per item.
-- Code that is rarely run or handles little data stays plain. Between equally simple designs, take the faster one.
+- Estimate how often it runs, over how much data, and what limits it. Rare or small work stays plain.
+- Take care early with what is expensive to change later, such as the data model and the interfaces between parts.
+- Between equally simple designs, take the faster one.
 
 _Check: can you name the hot path and its scale, or say that there isn't one?_
 
-## Do less first
+## Look for the biggest lever first
 
-Avoid the work before speeding it up. Compare what the code touches with what the result needs; a large gap is the opportunity.
+Ask these roughly in order. They are directions to look in, not a list of techniques; the right technique depends on the system.
 
-| Instead of | Do |
-|---|---|
-| Scanning 30,000 rows to return 8 | An index that matches the query's filters |
-| One round trip, message or commit per item | Batches |
-| Reprocessing everything when one item changes | Updating only what depends on it |
-| Scoring a whole candidate again after a small move | Scoring the difference |
+1. **Is it needed?** Drop the work, or relax the requirement: approximate, slightly stale or partial may be enough.
+2. **Does it touch more than the result needs?** Compare the two. A better algorithm, data structure or index closes the gap.
+3. **Is it done at the right time?** Earlier (precomputed), later (deferred), once (reused) or together (batched).
+4. **Is it working or waiting?** Time spent waiting for a network, disk, lock or queue isn't fixed by faster code. Wait less often, or for several things at once.
+5. **Does it suit the machine?** Only for hot work that is left: data layout, allocation, parallelism.
 
-_Check: is the work done close to the work the result needs?_
-
-## Then make the remaining work cheap
-
-When a hot path is down to necessary work, fit it to the machine: compact data laid out in the order it is read (integer ids instead of names and hashes, flat arrays instead of pointers, struct of arrays when a loop reads few fields), and no allocation in the inner loop. Parallelism comes after that, because it multiplies whatever waste is left.
-
-_Check: does the hot loop do anything besides the computation itself?_
+_Check: did you rule out the earlier questions before working on a later one?_
 
 ## Complexity is paid for with evidence
 
-- Measure before and after, on realistic data, the thing that matters: response time, throughput, cost, or solution quality per second. Use the platform's own tools (query plan, profiler, consumer lag). Fix the largest part first; it is often not the suspected one.
-- Keep an optimisation that complicates the code only if the gain matters to a user or a bill. Hide it behind a simple interface, and comment why it is there.
+- Measure before and after what matters to the user or the bill, under realistic data and load, including the slow cases and not only the average. Fix the largest part first; it is often not the suspected one.
+- Keep an optimisation that complicates the code only if its gain matters. Contain it, and comment why it is there.
 - Stop at good enough, and mention what could still be gained instead of building it.
 
 _Check: does every complicated optimisation have a number that justifies it?_
