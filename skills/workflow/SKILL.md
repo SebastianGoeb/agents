@@ -19,7 +19,7 @@ _Check: did you deliver what that level promises?_
 
 ## Intent comes before code
 
-Spec → docs → tests → code. Docs and tests describe the intended behaviour; code follows.
+Requirements → docs → tests → code. Requirements say what the user needs (`requirements`), docs and tests describe the intended behaviour, and code follows.
 
 _Check: could someone learn what the change does from its docs and tests, without reading the code?_
 
@@ -28,6 +28,7 @@ _Check: could someone learn what the change does from its docs and tests, withou
 This is the definition of done. A task is done only when every item holds, and you have checked each rather than assumed it:
 
 - It does what was asked, and you ran it.
+- Every need the user voiced is a requirement, met or marked "Not yet" (`requirements`).
 - Tests cover it, and the whole suite, lint, type check and build pass (`testing`, `code-style`).
 - The handbook is true today and written for its audience (`documentation`).
 - A PR is open with a current description, CI is green, and no review comment is left open.
