@@ -28,7 +28,7 @@ _Check: could someone learn what the change does from its docs and tests, withou
 This is the definition of done. A task is done only when every item holds, and you have checked each rather than assumed it:
 
 - It does what was asked, and you ran it.
-- Every need the user voiced is a requirement, met or marked "Not yet" (`requirements`).
+- Every need the user voiced is recorded: as a requirement if it is met, as an issue if it isn't (`requirements`).
 - Tests cover it, and the whole suite, lint, type check and build pass (`testing`, `code-style`).
 - The handbook is true today and written for its audience (`documentation`).
 - A PR is open with a current description, CI is green, and no review comment is left open.

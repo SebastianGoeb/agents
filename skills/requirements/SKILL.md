@@ -23,16 +23,16 @@ _Check: would the sentence survive a complete redesign of the interface?_
 
 - Requirements live in the project, in `docs/requirements.md`, linked from the `README.md`. They start with the product's goal, and each one sits under the sub-goal it serves. They are for people as much as for agents, so they don't belong in `AGENTS.md`.
 - Each thing has one place: the requirement says what must be true, the guide says how it works now, an issue says what is still to do.
-- A requirement that isn't met yet is listed too, marked "Not yet" with a link to its issue. The change that meets it removes the mark and adds the test.
+- The page lists only what is true today. A need that isn't met yet lives in its issue; the change that meets it adds the requirement and its test.
 - File an issue for each separate piece of work: the need, what happens now, the suggested fix, your recommendation if it differs, and pitfalls.
 
-_Check: is every need the user voiced in this task on the page, and everything still to do in an issue?_
+_Check: is every need the user voiced in this task either true and on the page, or in an open issue?_
 
 ## Each one is proven by a durable test
 
-- Each met requirement has a test of the same name, in a place of its own, apart from the tests of the current design.
+- Each requirement has a test of the same name, in a place of its own, apart from the tests of the current design.
 - The test does and sees only what the user can: roles, text, what is on screen and where, requests made. No class names, internals or exact styling.
-- A check in CI fails if a requirement has neither a test nor a "Not yet", or a test has no requirement.
+- A check in CI fails if a requirement has no test, or a test no requirement.
 - When such a test fails, change the design. Change the test only together with the requirement, and only when the user agrees that the need has changed.
 
 _Check: would a refactoring that keeps the promise leave the test untouched, and one that breaks it turn it red?_
