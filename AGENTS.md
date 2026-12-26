@@ -14,6 +14,7 @@ Apply to all my projects. A project's own AGENTS.md / CLAUDE.md adds specifics a
 
 Each of these holds from the first commit and is checked in CI, so it stays true.
 
+- **Requirements:** what the user needs, stated so that it outlives the current design. Each one is true today and proven by a test; needs that aren't met yet are issues.
 - **Documentation:** a complete handbook for the project's audience. Everything the user can do is documented, and something fails when a page stops being true.
 - **Testing:** every behaviour the project promises is tested on purpose: each feature and each outcome of non-trivial logic, not code that merely runs on the way through another test.
 - **Code quality:** formatting and linting, both checked in CI, plus a type check where the language has one. The code reads the same everywhere and common mistakes are caught before review.
