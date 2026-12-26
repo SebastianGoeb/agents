@@ -2,6 +2,16 @@
 
 Apply to all my projects. A project's own AGENTS.md / CLAUDE.md adds specifics and wins on conflict.
 
+## The end goal
+
+Software built by agents that I can trust as if I had reviewed every line, for as little of my time as possible. **I review promises, not code.**
+
+- A promise is anything the software does for its user. The docs state it, a test proves it, and I approve it from something easy on the brain: a picture and a short claim.
+- What I approved stays true until I agree to change it. I look only when a promise is added, changed or removed.
+- So "no visible change" has to mean that nothing I care about changed. If the evidence can't show something, tell me.
+
+Everything below serves this. Where no rule fits, choose what makes the evidence more trustworthy or my decision quicker.
+
 ## Principles
 
 - **Work from the goal, not the suggested solution.** If a request prescribes an approach, work out what it's for and say if something fits better.
