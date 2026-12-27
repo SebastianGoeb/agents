@@ -11,17 +11,17 @@ Everything below follows from that: how a skill is written, how it stays true, a
 
 ## Skills are written goal first
 
-A skill states what it is ultimately for, then the more specific aims that follow from it, then the details of each. Guideline skills (documentation, testing, workflow) are judgement calls and take this shape. The test: could an agent follow every rule literally and still miss the point? Then it needs a goal.
+A skill states what it is ultimately for, then the more specific aims that follow from it, then the details of each. Guideline skills (such as `software-development`) are judgement calls and take this shape. The test: could an agent follow every rule literally and still miss the point? Then it needs a goal.
 
 1. One goal, a sentence or two: what the skill is ultimately for.
 2. A few sub-goals that follow from the goal, each a sentence.
 3. Under each sub-goal, its rules and details, and a one-line check you can actually run ("would a test fail if this page stopped being true?", not "is it good?").
 
-Every rule sits under the goal it serves. An agent facing a case the rules don't cover reasons up the tree to the goal. The `documentation` skill and this one are the models. When you edit a guideline skill that isn't in this shape, restructure it. The overall definition of done lives in `workflow`; a guideline's checks cover its own topic and aren't repeated there.
+Every rule sits under the goal it serves. An agent facing a case the rules don't cover reasons up the tree to the goal. The `software-development` skill and this one are the models. When you edit a guideline skill that isn't in this shape, restructure it.
 
 Procedure skills (deploy, release) are a fixed sequence where skipping a step breaks things. They are numbered steps with no goal section. If the result is observable, make "check that X shows Y" the last step.
 
-The `description` says when to use the skill. Name a guideline after its topic (`documentation`) and a procedure after its task (`release`); don't add `-guidelines` or similar suffixes.
+The `description` says when to use the skill. Name a guideline after its topic (`software-development`) and a procedure after its task (`release`); don't add `-guidelines` or similar suffixes.
 
 _Check: pick a case the skill doesn't mention. Does its goal tell an agent what to do?_
 
@@ -39,8 +39,9 @@ _Check: did the user correct or confirm something that should outlast this task?
 
 Every session pays for each sentence it reads, and stale text misleads.
 
+- Add a rule only if it is the user's own choice, a fact an agent can't guess, or a mistake agents really made. Leave out what a capable agent does anyway.
 - Put the lesson in the matching skill, not in `AGENTS.md`, and update that skill's `description` if its scope changed. A new topic gets its own `skills/<topic>/SKILL.md`. Keep `AGENTS.md` short.
-- Write rules, not stories: skill text says how to work now, with no record of the session that taught it and no comparison with the previous wording. What changed and why goes in the PR description (see the `documentation` skill).
+- Write rules, not stories: skill text says how to work now, with no record of the session that taught it and no comparison with the previous wording. What changed and why goes in the PR description.
 - Replace outdated text in place; don't append beside it. Say each thing once.
 
 _Check: would removing a sentence change what an agent does? If not, remove it._
@@ -53,7 +54,7 @@ Every session reads the skills, so a change reaches all future work, and the use
 2. Branch from `main`: `git switch -c claude/<topic>`. Never commit to `main`.
 3. Edit the skill. One topic per PR, small enough to review at a glance. If you added a skill directory, also add it to the list in `README.md` (Layout).
 4. Commit, push the branch, open the PR against `main` with `gh api` (see the `cloud-environment` skill).
-5. Write the PR description as the `workflow` skill says. State the lesson behind the change in a sentence or two. No links to private resources, such as agent session URLs.
+5. Write the PR description as the `software-development` skill says. State the lesson behind the change in a sentence or two. No links to private resources, such as agent session URLs.
 6. Give the user the PR link, then carry on with the task. A change isn't live for other sessions until it is merged, and a new skill directory also needs `./install <harness>` re-run on each machine to be linked. If you need the new rule right now, follow it locally and say that you are.
 
 _Check: is the change on a PR branch, with `main` untouched?_
