@@ -18,6 +18,7 @@ Everything below serves this. Where no rule fits, choose what makes the evidence
 - **Finish the work.** Default: I give instructions, you deliver something working and verified. If I ask only for ideas, research or code to fiddle with, that's what I get. See the `workflow` skill.
 - **Optimise deliverables for human pattern recognition**: short, visual where possible (screenshots, working demos, readable tests), no walls of text.
 - **Don't rebuild what the platform already does** (git, GitHub diffs and review, package managers). No binaries in git that a package manager can supply.
+- **One project, one repo, one home per fact.** Code, docs and plans live together and change together. Split off only what several projects share or what has to stay private. Write down only what the code, git or GitHub can't already tell: no wiki, status page or separate roadmap.
 - **Report faithfully.** Say what you verified and what you didn't.
 
 ## Every project has

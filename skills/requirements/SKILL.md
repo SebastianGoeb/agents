@@ -22,7 +22,7 @@ _Check: would the sentence survive a complete redesign of the interface?_
 ## Everyone can find them
 
 - Requirements live in the project, in `docs/requirements.md`, linked from the `README.md`. They start with the product's goal, and each one sits under the sub-goal it serves. They are for people as much as for agents, so they don't belong in `AGENTS.md`.
-- Each thing has one place: the requirement says what must be true, the guide says how it works now, an issue says what is still to do.
+- Each thing has one place: the requirement says what must be true, the guide says how it works now, an issue says what is still to do, and a milestone says what comes first, if the order matters. The pull request says why, including what was tried and dropped. Don't repeat any of it in a roadmap or status page.
 - The page lists only what is true today. A need that isn't met yet lives in its issue; the change that meets it adds the requirement and its test.
 - File an issue for each separate piece of work: the need, what happens now, the suggested fix, your recommendation if it differs, and pitfalls.
 
