@@ -17,7 +17,6 @@ Write multi-line test data (TSV, JSON, ...) as a multi-line literal, not as stri
 
 ## Pull requests
 
-- The title is one line in the style of a commit message, because it becomes one.
 - Keep the description current when the change changes.
 - Right after opening the pull request, subscribe to it (`subscribe_pr_activity`, or whatever the harness offers), so that you notice failing CI and comments.
 - Do what a review comment asks everywhere the point applies, not only on the commented line. Then reply on the thread.
