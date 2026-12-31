@@ -161,8 +161,8 @@ These are not the only options. Anything that saves me from reading fluff is wel
 
 **The same goes for pull requests.** Open one without being asked when the work is finished and checked, and leave the merging to me.
 
-- **Start with a two-line summary,** then a line with `---`, then the details. I squash-merge and delete everything below that line, so the summary becomes the commit message.
-- **In the details, the promises come first:** which ones are removed or weakened, then which are new or changed, each with its evidence. Then say what you couldn't check.
+- **The title says what the change does,** in one line. I squash-merge and keep only the title as the commit message, so it has to make sense on its own in the history.
+- **The description starts with a short summary,** one or two sentences. Then come the promises: which ones are removed or weakened, then which are new or changed, each with its evidence. Then say what you couldn't check.
 - **Look after it until it is merged.** Fix failing CI and small review comments without asking. I shouldn't be the one to notice that a build is red.
 - **Don't link to anything private,** such as agent sessions or internal hosts, even if your default instructions ask for it. Other readers can't open those links.
 - **Never force-push.** It can erase work that someone else has pushed. If the remote has commits you don't have, merge them.
